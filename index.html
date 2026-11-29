@@ -46,7 +46,7 @@ html { scroll-behavior: smooth; }
 .sec-nav a { flex: 0 0 auto; background: #221f15; border: 1.5px solid #d4af37; color: #e8c85a; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .sec-nav a:active { background: #2e2a1a; }
 .sec-nav a .new-badge { background: #d4af37; color: #141419; font-size: 10px; border-radius: 999px; padding: 1px 6px; margin-inline-start: 4px; font-weight: 800; }
-#sec-signals, #sec-history, #sec-news, #agendaSection, #newsArchive { scroll-margin-top: 64px; }
+#sec-signals, #sec-history, #sec-news, #sec-journal, #agendaSection, #newsArchive { scroll-margin-top: 64px; }
   .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; display: inline-block; }
   .pill .dot.closed { background: #e05252; }
   .top-alert-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 16px 0 0; background: linear-gradient(180deg, #e8c15a, #c9a13b); color: #1a1405; border: none; border-radius: 14px; padding: 14px 16px; font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer; }
@@ -158,6 +158,49 @@ html { scroll-behavior: smooth; }
   .hist-total .metal-silver { color: #c0c0c0; }
   .hist-total .pts-win { color: #00C853; }
   .hist-total .pts-loss { color: #F44336; }
+  /* Trade journal (LIVE 30 Nov 2026, approved by Ziko): same tokens as the rest of the app. */
+  .jrn-month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .jrn-month-nav button { background: #17171d; border: 1px solid #2c2c34; color: #e8c85a; border-radius: 999px; width: 36px; height: 36px; font-size: 18px; font-weight: 800; cursor: pointer; flex: 0 0 auto; font-family: inherit; }
+  .jrn-month-nav button:disabled { opacity: .35; cursor: default; }
+  .jrn-month-nav .arr-ltr { display: none; }
+  html[dir="ltr"] .jrn-month-nav .arr-rtl { display: none; }
+  html[dir="ltr"] .jrn-month-nav .arr-ltr { display: inline; }
+  .jrn-month-label { font-size: 16px; font-weight: 800; color: #f2ede0; }
+  .jrn-add-btn { display: block; width: 100%; background: #d4af37; color: #141419; border: none; border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 800; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
+  .jrn-add-btn:active { background: #c39a2b; }
+  .jrn-form { background: #17171d; border: 1px solid #2c2c34; border-radius: 16px; padding: 16px 14px; margin-bottom: 12px; }
+  .jrn-field { margin-bottom: 12px; }
+  .jrn-field label { display: block; font-size: 14px; font-weight: 700; color: #c9c2ae; margin-bottom: 6px; }
+  .jrn-field input, .jrn-field select { width: 100%; background: #0b0b0f; border: 1px solid #2c2c34; border-radius: 12px; padding: 12px; font-size: 16px; color: #f2ede0; font-family: inherit; box-sizing: border-box; }
+  .jrn-field input:focus, .jrn-field select:focus { border-color: #d4af37; outline: none; }
+  .jrn-seg { display: flex; gap: 8px; }
+  .jrn-seg button { flex: 1; background: #0b0b0f; border: 1px solid #2c2c34; color: #f2ede0; border-radius: 999px; padding: 10px 8px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .jrn-seg button.sel-asset { border-color: #d4af37; background: #221f15; color: #e8c85a; }
+  .jrn-seg button.sel-buy { border-color: #00C853; background: #0f2a1a; color: #00C853; }
+  .jrn-seg button.sel-sell { border-color: #F44336; background: #2a0f0f; color: #F44336; }
+  .jrn-warn { display: none; font-size: 13px; color: #FF9800; margin-top: 6px; line-height: 1.5; }
+  .jrn-err { display: none; font-size: 13px; color: #F44336; margin-top: 6px; line-height: 1.5; }
+  .jrn-form details { margin-top: 4px; }
+  .jrn-form summary { font-size: 14px; font-weight: 700; color: #e8c85a; cursor: pointer; padding: 6px 0; }
+  .jrn-form-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .jrn-save-btn { flex: 1; background: #d4af37; color: #141419; border: none; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .jrn-cancel-btn { flex: 1; background: #0b0b0f; border: 1px solid #2c2c34; color: #f2ede0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .jrn-del-btn { width: 100%; background: transparent; border: 1px solid #F44336; color: #F44336; border-radius: 12px; padding: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; font-family: inherit; }
+  .jrn-trade { background: #17171d; border: 1px solid #2c2c34; border-radius: 16px; padding: 14px; margin-bottom: 12px; cursor: pointer; }
+  .jrn-trade-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .jrn-trade-title { font-size: 16px; font-weight: 800; }
+  .jrn-badge { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .jrn-badge.target { color: #5eead4; background: rgba(94,234,212,.12); }
+  .jrn-badge.stop { color: #F44336; background: rgba(244,67,54,.12); }
+  .jrn-badge.be { color: #FF9800; background: rgba(255,152,0,.12); }
+  .jrn-badge.manual { color: #e8c85a; background: rgba(212,175,55,.12); }
+  .jrn-badge.open { color: #ffd75e; background: rgba(255,215,94,.12); }
+  .jrn-trade-line { font-size: 14px; color: #c9c2ae; margin-top: 6px; line-height: 1.6; }
+  .jrn-trade-pts { font-size: 15px; font-weight: 800; margin-top: 6px; }
+  .jrn-float-meta { color: #9a9aa3; font-size: 13px; }
+  .jrn-empty { text-align: center; color: #9a9aa3; font-size: 15px; line-height: 1.8; padding: 18px 10px; }
+  .jrn-backup { text-align: center; margin-top: 6px; font-size: 13px; color: #9a9aa3; }
+  .jrn-backup a, .jrn-backup label { color: #9a9aa3; cursor: pointer; text-decoration: underline; }
   .news-item .t { color: #8d8778; font-size: 12.5px; }
   .agenda-day-title { color: #d4af37; font-weight: 800; font-size: 15.5px; margin-bottom: 6px; }
   .agenda-foot { color: #8d8778; font-size: 13.5px; line-height: 1.6; margin-top: 10px; }
@@ -229,6 +272,7 @@ html { scroll-behavior: smooth; }
     <a href="#sec-signals" data-i18n="navSignals"></a>
     <a href="#sec-news" data-i18n="newsTitle"></a>
     <a href="#sec-history" data-i18n="navHistory"></a>
+    <a href="#sec-journal" data-i18n="navJournal"></a>
     <a href="#agendaSection" data-i18n="navAgenda" id="navAgendaLink"></a>
     <a href="#sec-subscribe"><span data-i18n="navSubscribe"></span> <span class="new-badge" data-i18n="newBadge"></span></a>
   </nav>
@@ -259,6 +303,92 @@ html { scroll-behavior: smooth; }
 
   <h2 id="sec-history" data-i18n="historyTitle"></h2>
   <div id="historyList"></div>
+
+  <h2 id="sec-journal" data-i18n="journalTitle"></h2>
+  <div id="journalBox">
+    <div class="jrn-month-nav">
+      <button id="jrnPrevMonth" type="button"><span class="arr-rtl">›</span><span class="arr-ltr">‹</span></button>
+      <span class="jrn-month-label" id="jrnMonthLabel"></span>
+      <button id="jrnNextMonth" type="button"><span class="arr-rtl">‹</span><span class="arr-ltr">›</span></button>
+    </div>
+    <div class="hist-total" id="jrnMonthCard"></div>
+    <div class="hist-basis" data-i18n="jrnNote"></div>
+    <button class="jrn-add-btn" id="jrnAddBtn" type="button" data-i18n="jrnAdd"></button>
+    <form id="jrnForm" class="jrn-form" style="display:none" novalidate>
+      <div class="jrn-field">
+        <label data-i18n="jrnAsset"></label>
+        <div class="jrn-seg" id="jrnAssetSeg">
+          <button type="button" data-asset="XAUUSD" data-i18n="gold"></button>
+          <button type="button" data-asset="XAGUSD" data-i18n="silver"></button>
+        </div>
+      </div>
+      <div class="jrn-field">
+        <label data-i18n="jrnDir"></label>
+        <div class="jrn-seg" id="jrnDirSeg">
+          <button type="button" data-dir="BUY" data-i18n="buy"></button>
+          <button type="button" data-dir="SELL" data-i18n="sell"></button>
+        </div>
+        <div class="jrn-err" id="jrnDirErr" data-i18n="jrnNeedDir"></div>
+      </div>
+      <div class="jrn-field">
+        <label data-i18n="jrnEntry"></label>
+        <input id="jrnEntry" type="text" inputmode="decimal" autocomplete="off" placeholder="3654.41">
+        <div class="jrn-err" id="jrnEntryErr" data-i18n="jrnNeedEntry"></div>
+      </div>
+      <div class="jrn-field">
+        <label data-i18n="stopLoss"></label>
+        <input id="jrnStop" type="text" inputmode="decimal" autocomplete="off" placeholder="3620.00">
+        <div class="jrn-warn" id="jrnStopWarn" data-i18n="jrnWarnStop"></div>
+      </div>
+      <div class="jrn-field">
+        <label data-i18n="jrnTarget"></label>
+        <input id="jrnTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="3720.00">
+        <div class="jrn-warn" id="jrnTargetWarn" data-i18n="jrnWarnTarget"></div>
+      </div>
+      <div class="jrn-field">
+        <label data-i18n="jrnDate"></label>
+        <input id="jrnOpenedAt" type="datetime-local">
+      </div>
+      <details id="jrnDetails">
+        <summary data-i18n="jrnMore"></summary>
+        <div class="jrn-field" style="margin-top:12px">
+          <label data-i18n="jrnClose"></label>
+          <input id="jrnClose" type="text" inputmode="decimal" autocomplete="off" placeholder="">
+        </div>
+        <div class="jrn-field">
+          <label data-i18n="jrnCloseTime"></label>
+          <input id="jrnCloseTime" type="datetime-local">
+        </div>
+        <div class="jrn-field">
+          <label data-i18n="jrnSize"></label>
+          <input id="jrnSize" type="text" inputmode="decimal" autocomplete="off" placeholder="0.10">
+        </div>
+        <div class="jrn-field">
+          <label data-i18n="result"></label>
+          <select id="jrnOutcome">
+            <option value="auto" data-i18n="jrnOutcomeAuto"></option>
+            <option value="target" data-i18n="jrnOutcomeTarget"></option>
+            <option value="stop" data-i18n="jrnOutcomeStop"></option>
+            <option value="be" data-i18n="jrnOutcomeBe"></option>
+            <option value="manual" data-i18n="jrnOutcomeManual"></option>
+          </select>
+        </div>
+      </details>
+      <div class="jrn-form-actions">
+        <button class="jrn-save-btn" id="jrnSaveBtn" type="submit" data-i18n="jrnSave"></button>
+        <button class="jrn-cancel-btn" id="jrnCancelBtn" type="button" data-i18n="jrnCancel"></button>
+      </div>
+      <button class="jrn-del-btn" id="jrnDelBtn" type="button" data-i18n="jrnDelete" style="display:none"></button>
+    </form>
+    <div id="jrnList"></div>
+    <div id="jrnEmpty" class="jrn-empty" style="display:none"></div>
+    <div class="jrn-backup">
+      <a href="#" id="jrnExport" data-i18n="jrnBackup"></a>
+      <span> · </span>
+      <label for="jrnImportFile" data-i18n="jrnImport"></label>
+      <input type="file" id="jrnImportFile" accept="application/json,.json" style="display:none">
+    </div>
+  </div>
 
   <div id="agendaSection">
   <h2 data-i18n="agendaTitle"></h2>
@@ -1208,6 +1338,48 @@ const T = {
     lockedResult: "المحقق",
     histTotalPoints: "إجمالي نقاط الأسبوع",
     pointsBasis: "الإجمالي = مسافة كل توصية من الدخول لأبعد هدف وصلت له — النقطة = 0.10$ للذهب، 0.01$ للفضة",
+    navJournal: "سجل صفقاتي",
+    journalTitle: "سجل صفقاتي",
+    jrnNote: "أرقام صفقاتك المسجلة — مش إجمالي التوصيات",
+    jrnNet: "صافي الشهر",
+    jrnWinRate: "نسبة النجاح",
+    jrnCount: "صفقات",
+    jrnOpenCount: "مفتوحة",
+    jrnAdd: "+ صفقة جديدة",
+    jrnAsset: "الأصل",
+    jrnDir: "الاتجاه",
+    jrnEntry: "سعر الدخول",
+    jrnTarget: "🎯 الهدف",
+    jrnDate: "التاريخ والوقت",
+    jrnMore: "تفاصيل أكتر",
+    jrnClose: "سعر الإغلاق",
+    jrnCloseTime: "وقت الإغلاق",
+    jrnSize: "الحجم",
+    jrnOutcomeAuto: "تلقائي",
+    jrnOutcomeTarget: "هدف",
+    jrnOutcomeStop: "وقف",
+    jrnOutcomeBe: "تعادل",
+    jrnOutcomeManual: "إغلاق يدوي",
+    jrnOpen: "مفتوحة",
+    jrnSave: "حفظ",
+    jrnCancel: "إلغاء",
+    jrnDelete: "حذف الصفقة",
+    jrnDeleteConfirm: "متأكد إنك عايز تحذف الصفقة دي؟",
+    jrnNeedDir: "اختار الاتجاه الأول (شراء أو بيع)",
+    jrnNeedEntry: "اكتب سعر الدخول",
+    jrnWarnStop: "تنبيه: الوقف على الناحية الغلط من الدخول — راجع الرقم",
+    jrnWarnTarget: "تنبيه: الهدف على الناحية الغلط من الدخول — راجع الرقم",
+    jrnEmpty: "لسه مفيش صفقات — سجّل أول صفقة",
+    jrnEmptyHint: "سجّل صفقاتك بنفسك والتطبيق يحسب النتيجة ونسبة النجاح وصافي الشهر.",
+    jrnMonthEmpty: "مفيش صفقات في الشهر ده",
+    jrnBackup: "نسخة احتياطية",
+    jrnImport: "استيراد نسخة",
+    jrnExportOk: "تم تنزيل النسخة الاحتياطية",
+    jrnImportOk: "تم استيراد النسخة الاحتياطية",
+    jrnImportBad: "الملف ده مش نسخة احتياطية صحيحة",
+    jrnLive: "النتيجة الحالية (عائم)",
+    jrnAtPrice: "بسعر",
+    jrnNoPrice: "السعر مش محدّث — النتيجة الحالية مش متاحة",
     bearish: "🔻 هابط",
     bullish: "🔺 صاعد",
     sideways: "➡️ عرضي",
@@ -1329,6 +1501,48 @@ const T = {
     lockedResult: "Locked in",
     histTotalPoints: "Total points this week",
     pointsBasis: "Total = each signal's distance from entry to its furthest target reached — 1 point = $0.10 gold, $0.01 silver",
+    navJournal: "My trades",
+    journalTitle: "My trade journal",
+    jrnNote: "Your recorded trades only — not the signals total",
+    jrnNet: "Month net",
+    jrnWinRate: "Win rate",
+    jrnCount: "Trades",
+    jrnOpenCount: "open",
+    jrnAdd: "+ New trade",
+    jrnAsset: "Asset",
+    jrnDir: "Direction",
+    jrnEntry: "Entry price",
+    jrnTarget: "🎯 Target",
+    jrnDate: "Date & time",
+    jrnMore: "More details",
+    jrnClose: "Close price",
+    jrnCloseTime: "Close time",
+    jrnSize: "Size",
+    jrnOutcomeAuto: "Auto",
+    jrnOutcomeTarget: "Target",
+    jrnOutcomeStop: "Stop",
+    jrnOutcomeBe: "Breakeven",
+    jrnOutcomeManual: "Manual close",
+    jrnOpen: "Open",
+    jrnSave: "Save",
+    jrnCancel: "Cancel",
+    jrnDelete: "Delete trade",
+    jrnDeleteConfirm: "Are you sure you want to delete this trade?",
+    jrnNeedDir: "Choose the direction first (buy or sell)",
+    jrnNeedEntry: "Enter the entry price",
+    jrnWarnStop: "Warning: the stop is on the wrong side of the entry — check the number",
+    jrnWarnTarget: "Warning: the target is on the wrong side of the entry — check the number",
+    jrnEmpty: "No trades yet — record your first trade",
+    jrnEmptyHint: "Record your own trades and the app calculates the result, win rate and monthly net.",
+    jrnMonthEmpty: "No trades this month",
+    jrnBackup: "Backup",
+    jrnImport: "Import backup",
+    jrnExportOk: "Backup downloaded",
+    jrnImportOk: "Backup imported",
+    jrnImportBad: "This file is not a valid backup",
+    jrnLive: "Current result (floating)",
+    jrnAtPrice: "at",
+    jrnNoPrice: "Price not updated — current result unavailable",
     bearish: "🔻 Bearish",
     bullish: "🔺 Bullish",
     sideways: "➡️ Sideways",
@@ -2077,6 +2291,346 @@ function fmtWeekRange(monday) {
     return dayFmt.format(d0) + " " + myShort.format(d0) + " – " + dayFmt.format(d1) + " " + myShort.format(d1);
   } catch (e) { return start; }
 }
+// ---- Trade journal (LIVE 30 Nov 2026, approved by Ziko) ----
+// The trader's own trades, stored on their device only (localStorage).
+// No accounts, no cloud. Live key "zgt-journal-v1"; starts empty.
+// Rules (agreed 28 Nov 2026): points from the ACTUAL close price
+// (realised, not the target distance), rounded to whole points; 4
+// outcomes (target / stop / breakeven / manual close) + manual override;
+// month = close month (open trades: entry month); win rate excludes
+// open + breakeven; size is stored only, never used in the math;
+// warnings never block saving; direction has NO default (asset
+// defaults to gold).
+var JRN_KEY = "zgt-journal-v1";
+var jrnViewMonth = ""; // "YYYY-MM" in Africa/Cairo; "" = current month
+var jrnEditingId = null;
+var jrnFormAsset = "XAUUSD";
+var jrnFormDir = null;
+
+function jrnToLatin(s) {
+  if (s === null || s === undefined) return "";
+  return String(s)
+    .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+    .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+    .replace(/[٫]/g, ".").replace(/[٬]/g, "");
+}
+function jrnNum(v) {
+  var n = parseFloat(jrnToLatin(v).replace(/[^0-9.\-]/g, ""));
+  return isNaN(n) ? NaN : n;
+}
+function jrnLoad() {
+  try {
+    var raw = localStorage.getItem(JRN_KEY);
+    if (!raw) return { v: 1, trades: [] };
+    var d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.trades)) return { v: 1, trades: [] };
+    return d;
+  } catch (e) { return { v: 1, trades: [] }; }
+}
+function jrnSave(data) {
+  try { localStorage.setItem(JRN_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function jrnCairoMonth(iso) {
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "2-digit", timeZone: "Africa/Cairo" }).formatToParts(new Date(iso));
+    var y = "", m = "";
+    parts.forEach(function (p) { if (p.type === "year") y = p.value; if (p.type === "month") m = p.value; });
+    return y + "-" + m;
+  } catch (e) { return ""; }
+}
+function jrnCurrentMonth() { return jrnCairoMonth(new Date().toISOString()); }
+function jrnTradeMonth(tr) { return jrnCairoMonth(tr.closedAt || tr.openedAt); }
+function jrnPoints(tr) {
+  if (tr.close === null || tr.close === undefined || tr.close === "" || isNaN(Number(tr.close))) return null;
+  var diff = tr.dir === "BUY" ? (Number(tr.close) - Number(tr.entry)) : (Number(tr.entry) - Number(tr.close));
+  return Math.round(diff * (tr.asset === "XAGUSD" ? 100 : 10));
+}
+function jrnClassify(tr) {
+  if (tr.close === null || tr.close === undefined || tr.close === "" || isNaN(Number(tr.close))) return "open";
+  if (tr.outcome && tr.outcome !== "auto") return tr.outcome;
+  var close = Number(tr.close), entry = Number(tr.entry);
+  if (close === entry) return "be";
+  var hasTp = tr.tp !== null && tr.tp !== undefined && tr.tp !== "" && !isNaN(Number(tr.tp));
+  var hasSl = tr.sl !== null && tr.sl !== undefined && tr.sl !== "" && !isNaN(Number(tr.sl));
+  if (hasTp && (tr.dir === "BUY" ? close >= Number(tr.tp) : close <= Number(tr.tp))) return "target";
+  if (hasSl && (tr.dir === "BUY" ? close <= Number(tr.sl) : close >= Number(tr.sl))) return "stop";
+  return "manual";
+}
+function jrnMonthLabel(ym) {
+  try {
+    var d = new Date(ym + "-01T12:00:00+02:00");
+    return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en-US", { month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(d);
+  } catch (e) { return ym; }
+}
+function jrnToInputValue(iso) {
+  if (!iso) return ""; // null/undefined/"" must stay empty: new Date(null) is 1970-01-01, not Invalid
+  try {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+  } catch (e) { return ""; }
+}
+function jrnFromInputValue(v) {
+  if (!v) return "";
+  try { var d = new Date(v); return isNaN(d.getTime()) ? "" : d.toISOString(); } catch (e) { return ""; }
+}
+// Floating result of an OPEN trade vs the current price — same source
+// and same variable as the app (livePrices + livePriceAt), same pip
+// math as the signal tracker (trackHtml): signed, direction-aware,
+// rounded. Freshness gate: only a price fetched within the last 15
+// minutes counts — a stored/snapshot price (days old) must NEVER
+// produce a floating number; returns null and the card shows the
+// unavailable state. Floating points NEVER enter the monthly net or
+// the win rate (realised points only) — they show in the trade card
+// only. Preview: one price fetch on load (see the polling-disable
+// block); live: the app's 60s price poll keeps livePrices fresh.
+function jrnLivePrice(tr) {
+  var key = tr.asset === "XAGUSD" ? "silver" : "gold";
+  var price = livePrices[key];
+  var at = livePriceAt[key];
+  if (typeof price !== "number" || !isFinite(price) || !at) return null;
+  var age = Date.now() - new Date(at).getTime();
+  if (!isFinite(age) || age > 15 * 60 * 1000) return null;
+  return { price: price, at: at };
+}
+function jrnFloatPoints(tr) {
+  var lp = jrnLivePrice(tr);
+  if (!lp) return null;
+  var pip = tr.asset === "XAGUSD" ? 0.01 : 0.10;
+  var entry = Number(tr.entry);
+  if (!isFinite(entry)) return null;
+  var diff = tr.dir === "BUY" ? (lp.price - entry) : (entry - lp.price);
+  return { pts: Math.round(diff / pip), price: lp.price, at: lp.at };
+}
+function renderJournal() {
+  var box = document.getElementById("journalBox");
+  if (!box) return;
+  var data = jrnLoad();
+  var cur = jrnCurrentMonth();
+  if (!jrnViewMonth) jrnViewMonth = cur;
+  var monthTrades = data.trades.filter(function (tr) { return jrnTradeMonth(tr) === jrnViewMonth; });
+  var closed = monthTrades.filter(function (tr) { return jrnPoints(tr) !== null; });
+  var open = monthTrades.filter(function (tr) { return jrnPoints(tr) === null; });
+  var net = 0, wins = 0, losses = 0;
+  closed.forEach(function (tr) {
+    var p = jrnPoints(tr);
+    net += p;
+    if (p > 0) wins++;
+    else if (p < 0) losses++;
+  });
+  var rate = (wins + losses) === 0 ? null : Math.round(wins / (wins + losses) * 100);
+  var netCls = net > 0 ? "pts-win" : (net < 0 ? "pts-loss" : "");
+  var netTxt = (net > 0 ? "+" : "") + net.toLocaleString("en-US");
+  document.getElementById("jrnMonthCard").innerHTML =
+    esc(t("jrnNet")) + ": <b class=\"" + netCls + "\">" + netTxt + "</b> " + esc(t("histPointsUnit")) + "<br>" +
+    esc(t("jrnWinRate")) + ": <b>" + (rate === null ? "—" : rate + "%") + "</b><br>" +
+    esc(t("jrnCount")) + ": <b>" + closed.length + "</b>" +
+    (open.length ? " <span class=\"hist-week\">(+" + open.length + " " + esc(t("jrnOpenCount")) + ")</span>" : "");
+  document.getElementById("jrnMonthLabel").textContent = jrnMonthLabel(jrnViewMonth);
+  document.getElementById("jrnNextMonth").disabled = (jrnViewMonth >= cur);
+  var list = document.getElementById("jrnList");
+  var empty = document.getElementById("jrnEmpty");
+  var html = "";
+  monthTrades.slice().sort(function (a, b) { return String(b.openedAt).localeCompare(String(a.openedAt)); }).forEach(function (tr) {
+    var cls = jrnClassify(tr);
+    var badgeTxt = cls === "open" ? t("jrnOpen") : cls === "target" ? t("jrnOutcomeTarget") : cls === "stop" ? t("jrnOutcomeStop") : cls === "be" ? t("jrnOutcomeBe") : t("jrnOutcomeManual");
+    var metal = tr.asset === "XAGUSD" ? t("silver") : t("gold");
+    var dir = tr.dir === "BUY" ? t("buy") : t("sell");
+    var p = jrnPoints(tr);
+    var ptsLine = "";
+    if (p !== null) {
+      var pc = p > 0 ? "chg up" : (p < 0 ? "chg down" : "");
+      ptsLine = '<div class="jrn-trade-pts"><span class="' + pc + '">' + (p > 0 ? "+" : "") + p.toLocaleString("en-US") + " " + esc(t("histPointsUnit")) + "</span></div>";
+    }
+    var closeTxt = (tr.close !== null && tr.close !== undefined && tr.close !== "") ? fmtPrice(tr.close) : "—";
+    var arr = (document.documentElement.getAttribute("dir") === "ltr") ? "→" : "←";
+    var floatLine = "";
+    if (cls === "open") {
+      var fl = jrnFloatPoints(tr);
+      if (fl) {
+        var fc = fl.pts > 0 ? "chg up" : (fl.pts < 0 ? "chg down" : "");
+        floatLine = '<div class="jrn-trade-line">' + esc(t("jrnLive")) + ": <span class=\"" + fc + "\">" + (fl.pts > 0 ? "+" : "") + fl.pts.toLocaleString("en-US") + " " + esc(t("histPointsUnit")) + "</span> <span class=\"jrn-float-meta\">· " + esc(t("jrnAtPrice")) + " " + esc(fmtPrice(fl.price)) + " · " + esc(t("lastUpdate")) + " " + esc(fmtDateTime(fl.at)) + "</span></div>";
+      } else {
+        floatLine = '<div class="jrn-trade-line">' + esc(t("jrnLive")) + ": —</div>" +
+          '<div class="jrn-trade-line jrn-float-meta">' + esc(t("jrnNoPrice")) + "</div>";
+      }
+    }
+    html += '<div class="jrn-trade" data-jrn-id="' + esc(tr.id) + '">' +
+      '<div class="jrn-trade-top"><span class="jrn-trade-title">' + esc(metal) + " · " + esc(dir) + '</span><span class="jrn-badge ' + cls + '">' + esc(badgeTxt) + "</span></div>" +
+      '<div class="jrn-trade-line">' + esc(t("jrnEntry")) + ": " + esc(fmtPrice(tr.entry)) + " " + arr + " " + esc(t("jrnClose")) + ": " + esc(closeTxt) + "</div>" +
+      '<div class="jrn-trade-line">' + esc(fmtDateTime(tr.openedAt)) + (tr.closedAt ? " — " + esc(fmtDateTime(tr.closedAt)) : "") + "</div>" +
+      floatLine + ptsLine + "</div>";
+  });
+  list.innerHTML = html;
+  if (monthTrades.length === 0) {
+    empty.style.display = "block";
+    empty.innerHTML = "<b>" + esc(data.trades.length === 0 ? t("jrnEmpty") : t("jrnMonthEmpty")) + "</b>" +
+      (data.trades.length === 0 ? "<br>" + esc(t("jrnEmptyHint")) : "");
+  } else {
+    empty.style.display = "none";
+  }
+  Array.prototype.forEach.call(list.querySelectorAll(".jrn-trade"), function (el) {
+    el.addEventListener("click", function () { jrnOpenForm(el.getAttribute("data-jrn-id")); });
+  });
+}
+function jrnSetAssetSeg() {
+  Array.prototype.forEach.call(document.querySelectorAll("#jrnAssetSeg button"), function (b) {
+    b.classList.toggle("sel-asset", b.getAttribute("data-asset") === jrnFormAsset);
+  });
+}
+function jrnSetDirSeg() {
+  Array.prototype.forEach.call(document.querySelectorAll("#jrnDirSeg button"), function (b) {
+    var d = b.getAttribute("data-dir");
+    b.classList.toggle("sel-buy", d === "BUY" && jrnFormDir === "BUY");
+    b.classList.toggle("sel-sell", d === "SELL" && jrnFormDir === "SELL");
+  });
+  if (jrnFormDir) document.getElementById("jrnDirErr").style.display = "none";
+}
+function jrnCheckSides() {
+  var entry = jrnNum(document.getElementById("jrnEntry").value);
+  var sl = jrnNum(document.getElementById("jrnStop").value);
+  var tp = jrnNum(document.getElementById("jrnTarget").value);
+  var showSl = false, showTp = false;
+  if (!isNaN(entry) && jrnFormDir) {
+    if (!isNaN(sl)) showSl = (jrnFormDir === "BUY") ? sl > entry : sl < entry;
+    if (!isNaN(tp)) showTp = (jrnFormDir === "BUY") ? tp < entry : tp > entry;
+  }
+  document.getElementById("jrnStopWarn").style.display = showSl ? "block" : "none";
+  document.getElementById("jrnTargetWarn").style.display = showTp ? "block" : "none";
+}
+function jrnOpenForm(id) {
+  var data = jrnLoad();
+  var tr = null;
+  if (id) { data.trades.forEach(function (x) { if (x.id === id) tr = x; }); }
+  jrnEditingId = id || null;
+  jrnFormAsset = tr ? tr.asset : "XAUUSD";
+  jrnFormDir = tr ? tr.dir : null; // direction has NO default
+  document.getElementById("jrnEntry").value = tr && tr.entry !== undefined && tr.entry !== null ? tr.entry : "";
+  document.getElementById("jrnStop").value = tr && tr.sl !== undefined && tr.sl !== null ? tr.sl : "";
+  document.getElementById("jrnTarget").value = tr && tr.tp !== undefined && tr.tp !== null ? tr.tp : "";
+  document.getElementById("jrnOpenedAt").value = tr ? jrnToInputValue(tr.openedAt) : jrnToInputValue(new Date().toISOString());
+  document.getElementById("jrnClose").value = tr && tr.close !== undefined && tr.close !== null ? tr.close : "";
+  document.getElementById("jrnCloseTime").value = tr ? jrnToInputValue(tr.closedAt) : "";
+  document.getElementById("jrnSize").value = tr && tr.size ? tr.size : "";
+  document.getElementById("jrnOutcome").value = tr && tr.outcome ? tr.outcome : "auto";
+  document.getElementById("jrnDetails").open = !!(tr && tr.close !== null && tr.close !== undefined && tr.close !== "");
+  document.getElementById("jrnDirErr").style.display = "none";
+  document.getElementById("jrnEntryErr").style.display = "none";
+  jrnSetAssetSeg();
+  jrnSetDirSeg();
+  jrnCheckSides();
+  var form = document.getElementById("jrnForm");
+  form.style.display = "block";
+  document.getElementById("jrnDelBtn").style.display = tr ? "block" : "none";
+  form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function jrnSaveForm(ev) {
+  if (ev) ev.preventDefault();
+  var entry = jrnNum(document.getElementById("jrnEntry").value);
+  var dirErr = document.getElementById("jrnDirErr");
+  var entryErr = document.getElementById("jrnEntryErr");
+  dirErr.style.display = jrnFormDir ? "none" : "block";
+  entryErr.style.display = isNaN(entry) ? "block" : "none";
+  if (!jrnFormDir || isNaN(entry)) return;
+  var close = jrnNum(document.getElementById("jrnClose").value);
+  var closedAt = jrnFromInputValue(document.getElementById("jrnCloseTime").value);
+  if (!isNaN(close) && !closedAt) closedAt = new Date().toISOString();
+  var sl = jrnNum(document.getElementById("jrnStop").value);
+  var tp = jrnNum(document.getElementById("jrnTarget").value);
+  var tr = {
+    id: jrnEditingId || ("jrn-" + Date.now()),
+    asset: jrnFormAsset, dir: jrnFormDir, entry: entry,
+    sl: isNaN(sl) ? null : sl,
+    tp: isNaN(tp) ? null : tp,
+    openedAt: jrnFromInputValue(document.getElementById("jrnOpenedAt").value) || new Date().toISOString(),
+    close: isNaN(close) ? null : close,
+    closedAt: isNaN(close) ? null : closedAt,
+    size: jrnToLatin(document.getElementById("jrnSize").value).trim(),
+    outcome: document.getElementById("jrnOutcome").value || "auto"
+  };
+  var data = jrnLoad();
+  var found = false;
+  data.trades = data.trades.map(function (x) { if (x.id === tr.id) { found = true; return tr; } return x; });
+  if (!found) data.trades.push(tr);
+  jrnSave(data);
+  document.getElementById("jrnForm").style.display = "none";
+  jrnViewMonth = jrnTradeMonth(tr); // jump to the trade's month so the saved card is visible
+  renderJournal();
+}
+function jrnShiftMonth(d) {
+  var y = parseInt(jrnViewMonth.slice(0, 4), 10);
+  var m = parseInt(jrnViewMonth.slice(5, 7), 10) + d;
+  while (m < 1) { m += 12; y--; }
+  while (m > 12) { m -= 12; y++; }
+  var ym = y + "-" + (m < 10 ? "0" + m : "" + m);
+  if (ym > jrnCurrentMonth()) ym = jrnCurrentMonth();
+  jrnViewMonth = ym;
+  renderJournal();
+}
+function jrnExport() {
+  var blob = new Blob([JSON.stringify(jrnLoad(), null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ziko-gold-journal-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  alert(t("jrnExportOk"));
+}
+function jrnImportFile(file) {
+  if (!file) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var d = JSON.parse(r.result);
+      if (!d || !Array.isArray(d.trades)) throw new Error("bad backup");
+      jrnSave({ v: 1, trades: d.trades });
+      jrnViewMonth = jrnCurrentMonth();
+      document.getElementById("jrnForm").style.display = "none";
+      renderJournal();
+      alert(t("jrnImportOk"));
+    } catch (e) { alert(t("jrnImportBad")); }
+  };
+  r.readAsText(file);
+}
+document.getElementById("jrnAddBtn").addEventListener("click", function () { jrnOpenForm(null); });
+document.getElementById("jrnForm").addEventListener("submit", jrnSaveForm);
+document.getElementById("jrnCancelBtn").addEventListener("click", function () {
+  document.getElementById("jrnForm").style.display = "none";
+});
+document.getElementById("jrnDelBtn").addEventListener("click", function () {
+  if (!jrnEditingId) return;
+  if (!confirm(t("jrnDeleteConfirm"))) return;
+  var data = jrnLoad();
+  data.trades = data.trades.filter(function (x) { return x.id !== jrnEditingId; });
+  jrnSave(data);
+  document.getElementById("jrnForm").style.display = "none";
+  renderJournal();
+});
+document.getElementById("jrnPrevMonth").addEventListener("click", function () { jrnShiftMonth(-1); });
+document.getElementById("jrnNextMonth").addEventListener("click", function () { jrnShiftMonth(1); });
+document.getElementById("jrnExport").addEventListener("click", function (ev) { ev.preventDefault(); jrnExport(); });
+document.getElementById("jrnImportFile").addEventListener("change", function (ev) {
+  jrnImportFile(ev.target.files && ev.target.files[0]);
+  ev.target.value = "";
+});
+Array.prototype.forEach.call(document.querySelectorAll("#jrnAssetSeg button"), function (b) {
+  b.addEventListener("click", function () { jrnFormAsset = b.getAttribute("data-asset"); jrnSetAssetSeg(); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("#jrnDirSeg button"), function (b) {
+  b.addEventListener("click", function () { jrnFormDir = b.getAttribute("data-dir"); jrnSetDirSeg(); jrnCheckSides(); });
+});
+["jrnEntry", "jrnStop", "jrnTarget", "jrnClose", "jrnSize"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function (ev) {
+    var v = jrnToLatin(ev.target.value);
+    if (v !== ev.target.value) ev.target.value = v;
+    jrnCheckSides();
+  });
+});
+["jrnEntry", "jrnStop", "jrnTarget"].forEach(function (id) {
+  document.getElementById(id).addEventListener("change", jrnCheckSides);
+});
+
 function renderSummary() {
   const box = document.getElementById("summaryBox");
   if (!box) return;
@@ -2120,6 +2674,7 @@ function renderAll() {
   renderSummary();
   renderSignals();
   renderHistory();
+  renderJournal();
   renderNews();
   renderAgenda();
 }
