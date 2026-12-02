@@ -148,6 +148,7 @@ html { scroll-behavior: smooth; }
   .hist-item .h-res.open { color: #ffd75e; }
   .hist-item .h-res.sl { color: #F44336; }
   .hist-item .h-res.breakeven { color: #FF9800; }
+  .hist-item .h-res.manual { color: #5eead4; }
   .hist-item .h-be { color: #FF9800; font-weight: 800; }
   .hist-item .h-points { margin-top: 2px; font-weight: 800; color: #5eead4; }
   .hist-item .h-points.loss { color: #F44336; }
@@ -1325,6 +1326,7 @@ const T = {
     histSl: "🛑 وقف الخسارة",
     histBreakeven: "⚖️ تعادل",
     histSlBe: "🟠 وقف الخسارة",
+    histManual: "🔒 إغلاق يدوي",
     histScalp: "سكالبنج",
     histNormal: "سوينج",
     cardScalp: "سكالبنج - سريعة المدى M15",
@@ -1488,6 +1490,7 @@ const T = {
     histSl: "🛑 Stop loss hit",
     histBreakeven: "⚖️ Breakeven",
     histSlBe: "🟠 Stop loss hit",
+    histManual: "🔒 Manual close",
     histScalp: "Scalping",
     histNormal: "Swing",
     cardScalp: "Scalping - Short term M15",
@@ -1841,11 +1844,12 @@ function renderSignals() {
   }
   // Ended recommendations live in the history section only (26 Nov 2026,
   // Ziko: a finished signal must not sit on top looking like a new one).
-  // Ended = both targets hit ("both"), stop loss hit ("sl"), or sl_hit.
+  // Ended = both targets hit ("both"), stop loss hit ("sl"), manually
+  // closed ("manual"), or sl_hit.
   // A TP1-only hit stays — TP2 is still open and the trade is live.
   cards = cards.filter(function (d) {
     if (String(d.signal || "").toUpperCase() === "WAIT") return true;
-    return d.result !== "both" && d.result !== "sl" && !d.sl_hit;
+    return d.result !== "both" && d.result !== "sl" && d.result !== "manual" && !d.sl_hit;
   });
   if (!cards.length) {
     box.innerHTML = '<div class="empty">' + esc(t("noActiveSignals")) + "</div>";
@@ -1858,7 +1862,7 @@ function renderSignals() {
   // the history section only (26 Nov 2026).
   function isActiveCard(d) {
     if (String(d.signal || "").toUpperCase() === "WAIT") return false;
-    return d.result !== "both" && d.result !== "sl" && !d.sl_hit;
+    return d.result !== "both" && d.result !== "sl" && d.result !== "manual" && !d.sl_hit;
   }
   cards.sort(function (a, b) {
     const aa = isActiveCard(a) ? 0 : 1, bb = isActiveCard(b) ? 0 : 1;
@@ -2221,6 +2225,7 @@ function renderHistory() {
       if (e.entry != null && e.sl != null && Number(e.sl) === Number(e.entry)) { badgeCls = "breakeven"; badgeTxt = t("histSlBe"); }
       else { badgeCls = "sl"; badgeTxt = t("histSl"); }
     }
+    else if (e.result === "manual") { badgeCls = "manual"; badgeTxt = t("histManual"); }
     let res = '<div class="h-res ' + badgeCls + '">' + esc(badgeTxt) + "</div>";
     if (e.result_at) res = '<div class="h-res ' + badgeCls + '">' + esc(badgeTxt) + " — " + esc(t("histResultAt")) + " " + esc(fmtDateTime(e.result_at)) + "</div>";
     let beLine = "";
