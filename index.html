@@ -3042,6 +3042,12 @@ setTimeout(refreshAll, 300);
 setInterval(refreshFeed, 30000);
 setInterval(refreshPrices, 60000);
 setInterval(updateMarketPill, 60000);
+// Market pill must never show a stale state (4 Dec 2026, Ziko's order):
+// a backgrounded tab freezes the 60s interval, so the pill can stay stuck
+// on "open" from before midnight through the 00:00-01:00 break. Re-check
+// immediately whenever the app comes back to the foreground.
+document.addEventListener("visibilitychange", function () { if (!document.hidden) updateMarketPill(); });
+window.addEventListener("focus", updateMarketPill);
 // Intro audio (Ziko, 27 Nov 2026): 4s clip of Kevin MacLeod "Volatile
 // Reaction" (2:15-2:19) plays with the splash. Browsers block autoplay with
 // sound until the user interacts, so try immediately and fall back to the
