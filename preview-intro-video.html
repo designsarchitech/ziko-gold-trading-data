@@ -3054,7 +3054,7 @@ window.addEventListener("focus", updateMarketPill);
 // first tap/keypress.
 (function introAudio() {
   try {
-    var a = document.getElementById("introAudio");
+    var a = null;
     if (!a) return;
     var played = false;
     var tryPlay = function () {
@@ -3163,5 +3163,5 @@ function initWebPush() {
 }
 try { initWebPush(); } catch (e) {}
 </script>
-</body>
+<script>document.addEventListener("pointerdown",function(){var v=document.getElementById("introVideo");if(v){v.muted=false;}},{once:true});</script></body>
 </html>
