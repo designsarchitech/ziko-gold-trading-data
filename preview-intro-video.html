@@ -3163,5 +3163,5 @@ function initWebPush() {
 }
 try { initWebPush(); } catch (e) {}
 </script>
-<script>document.addEventListener("pointerdown",function(){var v=document.getElementById("introVideo");if(v){v.muted=false;v.play();}},{once:true});</script></body>
+<script>(function(){var v=document.getElementById("introVideo");if(!v)return;v.controls=false;var kick=function(){v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});};document.addEventListener("pointerdown",kick,true);document.addEventListener("click",kick,true);v.addEventListener("pause",function(){if(v.currentTime<9.8){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}});})();</script></body>
 </html>
