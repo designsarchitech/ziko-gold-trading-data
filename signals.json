@@ -2,12 +2,12 @@
   "channel": "Ziko Gold Trading",
   "telegram": "https://t.me/zikogoldtrading",
   "facebook": "https://www.facebook.com/zikogoldtrading",
-  "updated_at": "2026-12-17T07:13:39+02:00",
-  "updated_at_utc": "2026-12-17T05:14:19Z",
+  "updated_at": "2026-12-17T09:00:22+02:00",
+  "updated_at_utc": "2026-12-17T07:01:00Z",
   "method": "Scalping H1 + 30M + 15M (15M timeframe, closed candles only)",
   "spot": {
-    "gold": 3676.29356,
-    "silver": 42.8364,
+    "gold": 3680.38587,
+    "silver": 43.1342,
     "currency": "USD",
     "source": "Twelve Data + TradingView (gold) / TradingView + BullionVault (silver)"
   },
@@ -133,9 +133,9 @@
       "kind": "normal",
       "posted_at": "2026-12-16T22:00:23+02:00",
       "telegram_msg_id": 1108,
-      "result": "open",
-      "result_at": null,
-      "sl_hit": false,
+      "result": "sl",
+      "result_at": "2026-12-17T08:59:34+02:00",
+      "sl_hit": true,
       "condition": "Live signal — posted to Telegram",
       "last_signal_posted": {
         "signal": "SELL SETUP",
@@ -144,7 +144,7 @@
         "tp1": 3604.1,
         "tp2": 3563.62,
         "posted_at": "2026-12-16T22:00:23+02:00",
-        "result": "No result yet"
+        "result": "Stop loss hit"
       }
     },
     {
@@ -183,7 +183,7 @@
       "sl": null,
       "tp1": null,
       "tp2": null,
-      "last_analysis": "2026-12-17T07:15:00+02:00"
+      "last_analysis": "2026-12-17T08:59:00+02:00"
     },
     "silver": {
       "signal": "WAIT",
@@ -192,7 +192,7 @@
       "sl": null,
       "tp1": null,
       "tp2": null,
-      "last_analysis": "2026-12-17T07:15:00+02:00"
+      "last_analysis": "2026-12-17T08:59:00+02:00"
     }
   },
   "history": [
@@ -207,12 +207,12 @@
       "original_sl": 3685.08,
       "tp1": 3604.1,
       "tp2": 3563.62,
-      "result": "open",
-      "result_at": null,
+      "result": "sl",
+      "result_at": "2026-12-17T08:59:34+02:00",
       "tp1_points": 0,
       "tp2_points": 0,
-      "sl_points": 0,
-      "points": 0,
+      "sl_points": 405,
+      "points": -405,
       "close_price": null,
       "telegram_msg_id": 1108
     },
@@ -788,7 +788,7 @@
       "time": "2026-12-09T21:00:00+02:00",
       "published_at": "2026-12-09T19:00:00Z",
       "published_at_cairo": "2026-12-09T21:00:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "الاحتياطي الفيدرالي",
       "source_en": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -822,7 +822,7 @@
       "time": "2026-12-08T15:30:00+02:00",
       "published_at": "2026-12-08T13:30:00Z",
       "published_at_cairo": "2026-12-08T15:30:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
@@ -988,7 +988,7 @@
       "time": "2026-11-25T17:00:00+02:00",
       "published_at": "2026-11-25T15:00:00Z",
       "published_at_cairo": "2026-11-25T17:00:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "مكتب الإحصاء الأمريكي Census",
       "source_en": "U.S. Census Bureau",
       "url": "https://www.census.gov/construction/nrs/pdf/newressales_202610.pdf",
@@ -1054,7 +1054,7 @@
       "time": "2026-11-25T15:30:00+02:00",
       "published_at": "2026-11-25T13:30:00Z",
       "published_at_cairo": "2026-11-25T15:30:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
@@ -1096,7 +1096,7 @@
       "time": "2026-11-25T15:30:00+02:00",
       "published_at": "2026-11-25T13:30:00Z",
       "published_at_cairo": "2026-11-25T15:30:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
@@ -1154,7 +1154,7 @@
       "time": "2026-11-25T14:00:00+02:00",
       "published_at": "2026-11-25T12:00:00Z",
       "published_at_cairo": "2026-11-25T14:00:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "الممثل التجاري الأمريكي USTR",
       "source_en": "U.S. Trade Representative",
       "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
@@ -1204,7 +1204,7 @@
       "time": "2026-11-24T21:00:00+02:00",
       "published_at": "2026-11-24T19:00:00Z",
       "published_at_cairo": "2026-11-24T21:00:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "الاحتياطي الفيدرالي",
       "source_en": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
@@ -1229,7 +1229,7 @@
       "time": "2026-11-18T21:00:00+02:00",
       "published_at": "2026-11-18T19:00:00Z",
       "published_at_cairo": "2026-11-18T21:00:00+02:00",
-      "fetched_at": "2026-12-17T07:13:40+02:00",
+      "fetched_at": "2026-12-17T09:00:23+02:00",
       "source": "الاحتياطي الفيدرالي",
       "source_en": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
@@ -1254,7 +1254,7 @@
       "EIA",
       "USTR"
     ],
-    "last_check_ok": "2026-12-17T07:13:40+0200",
+    "last_check_ok": "2026-12-17T09:00:23+0200",
     "last_check_fail": null,
     "count": 10,
     "top_count": 5,
