@@ -2,12 +2,12 @@
   "channel": "Ziko Gold Trading",
   "telegram": "https://t.me/zikogoldtrading",
   "facebook": "https://www.facebook.com/zikogoldtrading",
-  "updated_at": "2026-12-23T16:12:50+02:00",
-  "updated_at_utc": "2026-12-23T14:13:16Z",
+  "updated_at": "2026-12-23T19:12:59+02:00",
+  "updated_at_utc": "2026-12-23T17:13:36Z",
   "method": "Scalping H1 + 30M + 15M (15M timeframe, closed candles only)",
   "spot": {
-    "gold": 3586.72513,
-    "silver": 40.9104,
+    "gold": 3596.0892,
+    "silver": 41.618,
     "currency": "USD",
     "source": "Twelve Data + TradingView (gold) / TradingView + BullionVault (silver)"
   },
@@ -183,7 +183,7 @@
       "sl": null,
       "tp1": null,
       "tp2": null,
-      "last_analysis": "2026-12-23T16:00:00+02:00"
+      "last_analysis": "2026-12-23T19:15:00+02:00"
     },
     "silver": {
       "signal": "WAIT",
@@ -192,7 +192,7 @@
       "sl": null,
       "tp1": null,
       "tp2": null,
-      "last_analysis": "2026-12-23T16:00:00+02:00"
+      "last_analysis": "2026-12-23T19:15:00+02:00"
     }
   },
   "history": [
@@ -860,6 +860,56 @@
   ],
   "news": [
     {
+      "id": "https://www.census.gov/construction/nrs/pdf/newressales_202611.pdf",
+      "title_ar": "مبيعات المنازل الجديدة الأمريكية 562,000 منزل في نوفمبر",
+      "title_en": "New Residential Sales, November 2026",
+      "summary": "مبيعات المنازل الجديدة (منازل عائلية) بمعدل سنوي موسمي 562,000 منزل في نوفمبر 2026، بزيادة ?% عن   (? منزل) — Census/HUD.",
+      "text": "مبيعات المنازل الجديدة الأمريكية 562,000 منزل في نوفمبر — مبيعات المنازل الجديدة (منازل عائلية) بمعدل سنوي موسمي 562,000 منزل في نوفمبر 2026، بزيادة ?% عن   (? منزل) — Census/HUD.",
+      "time": "2026-12-23T17:00:00+02:00",
+      "published_at": "2026-12-23T15:00:00Z",
+      "published_at_cairo": "2026-12-23T17:00:00+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
+      "source": "مكتب الإحصاء الأمريكي Census",
+      "source_en": "U.S. Census Bureau",
+      "url": "https://www.census.gov/construction/nrs/pdf/newressales_202611.pdf",
+      "category": "new_home_sales",
+      "section": "latest",
+      "is_top": false,
+      "code": "",
+      "analysis": "",
+      "figures": [
+        {
+          "label": "مبيعات المنازل الجديدة (معدل سنوي موسمي)",
+          "value": "562,000",
+          "unit": "منزل",
+          "period": "نوفمبر 2026",
+          "source": "Census — صفحة البيان",
+          "confirmed": true
+        },
+        {
+          "label": "مخزون المنازل الجديدة المعروضة للبيع",
+          "value": "471,000",
+          "unit": "منزل",
+          "period": "نهاية نوفمبر 2026",
+          "source": "Census — صفحة البيان",
+          "confirmed": true
+        },
+        {
+          "label": "متوسط سعر بيع المنازل الجديدة",
+          "value": "411,800",
+          "unit": "دولار",
+          "period": "نوفمبر 2026",
+          "source": "Census — صفحة البيان",
+          "confirmed": true
+        }
+      ],
+      "figures_status": "ok",
+      "figures_error": null,
+      "cached_verified": false,
+      "verified_at": "",
+      "last_refetch_error": null
+    },
+    {
       "id": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
       "title_ar": "الدخل الشخصي الأمريكي يرتفع 0.3% والإنفاق الاستهلاكي 0.4% في نوفمبر",
       "title_en": "Personal Income and Outlays, November 2026",
@@ -868,7 +918,7 @@
       "time": "2026-12-23T15:30:00+02:00",
       "published_at": "2026-12-23T13:30:00Z",
       "published_at_cairo": "2026-12-23T15:30:00+02:00",
-      "fetched_at": "2026-12-23T16:06:51+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
@@ -913,9 +963,9 @@
       ],
       "figures_status": "ok",
       "figures_error": null,
-      "cached_verified": true,
-      "verified_at": "2026-12-23T16:06:51+02:00",
-      "last_refetch_error": "release page did not open: HTTP Error 502: Bad Gateway"
+      "cached_verified": false,
+      "verified_at": "",
+      "last_refetch_error": null
     },
     {
       "id": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
@@ -926,7 +976,7 @@
       "time": "2026-12-23T15:30:00+02:00",
       "published_at": "2026-12-23T13:30:00Z",
       "published_at_cairo": "2026-12-23T15:30:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
@@ -968,7 +1018,7 @@
       "time": "2026-12-09T21:00:00+02:00",
       "published_at": "2026-12-09T19:00:00Z",
       "published_at_cairo": "2026-12-09T21:00:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
       "source": "الاحتياطي الفيدرالي",
       "source_en": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -1002,7 +1052,7 @@
       "time": "2026-12-08T15:30:00+02:00",
       "published_at": "2026-12-08T13:30:00Z",
       "published_at_cairo": "2026-12-08T15:30:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
@@ -1168,7 +1218,7 @@
       "time": "2026-11-25T17:00:00+02:00",
       "published_at": "2026-11-25T15:00:00Z",
       "published_at_cairo": "2026-11-25T17:00:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
+      "fetched_at": "2026-12-23T16:57:58+02:00",
       "source": "مكتب الإحصاء الأمريكي Census",
       "source_en": "U.S. Census Bureau",
       "url": "https://www.census.gov/construction/nrs/pdf/newressales_202610.pdf",
@@ -1276,7 +1326,7 @@
       "time": "2026-11-25T15:30:00+02:00",
       "published_at": "2026-11-25T13:30:00Z",
       "published_at_cairo": "2026-11-25T15:30:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
+      "fetched_at": "2026-12-23T19:12:59+02:00",
       "source": "BEA",
       "source_en": "مكتب التحليل الاقتصادي BEA",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
@@ -1324,56 +1374,6 @@
       "cached_verified": false,
       "verified_at": "",
       "last_refetch_error": null
-    },
-    {
-      "id": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
-      "title_ar": "أمريكا تقترح تعريفات جديدة: الصين حتى 20%، الاتحاد الأوروبي 15%، فيتنام حتى 35%",
-      "title_en": "USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations Relating to Structural Excess Capacity and Production in Manufacturing Sectors",
-      "summary": "أعلن الممثل التجاري الأمريكي (USTR) نتائج تحقيقات المادة 301 وتدابير مقترحة: الصين حتى 20%، الاتحاد الأوروبي 15%، فيتنام حتى 35%. التعريفات مقترحة وليست سارية — للتعليق العام. التعليقات حتى 5 يناير 2027. الجلسات 25 يناير 2027. التفاصيل في الرابط.",
-      "text": "أمريكا تقترح تعريفات جديدة: الصين حتى 20%، الاتحاد الأوروبي 15%، فيتنام حتى 35% — أعلن الممثل التجاري الأمريكي (USTR) نتائج تحقيقات المادة 301 وتدابير مقترحة: الصين حتى 20%، الاتحاد الأوروبي 15%، فيتنام حتى 35%. التعريفات مقترحة وليست سارية — للتعليق العام. التعليقات حتى 5 يناير 2027. الجلسات 25 يناير 2027. التفاصيل في الرابط.",
-      "time": "2026-11-25T14:00:00+02:00",
-      "published_at": "2026-11-25T12:00:00Z",
-      "published_at_cairo": "2026-11-25T14:00:00+02:00",
-      "fetched_at": "2026-12-23T16:12:50+02:00",
-      "source": "الممثل التجاري الأمريكي USTR",
-      "source_en": "U.S. Trade Representative",
-      "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
-      "category": "trade_announcement",
-      "section": "archive",
-      "is_top": false,
-      "code": "",
-      "analysis": "",
-      "figures": [
-        {
-          "label": "التعريفة المقترحة — الصين",
-          "value": "حتى 20",
-          "unit": "%",
-          "period": "مقترح",
-          "source": "USTR — صفحة البيان",
-          "confirmed": true
-        },
-        {
-          "label": "التعريفة المقترحة — فيتنام",
-          "value": "حتى 35",
-          "unit": "%",
-          "period": "مقترح",
-          "source": "USTR — صفحة البيان",
-          "confirmed": true
-        },
-        {
-          "label": "التعريفة المقترحة — الاتحاد الأوروبي",
-          "value": "15",
-          "unit": "%",
-          "period": "مقترح",
-          "source": "USTR — صفحة البيان",
-          "confirmed": true
-        }
-      ],
-      "figures_status": "ok",
-      "figures_error": null,
-      "cached_verified": false,
-      "verified_at": "",
-      "last_refetch_error": null
     }
   ],
   "news_meta": {
@@ -1384,8 +1384,8 @@
       "EIA",
       "USTR"
     ],
-    "last_check_ok": "2026-12-23T16:12:50+0200",
-    "last_check_fail": "2026-12-23T16:12:50+0200 — pce: refetch failed (fetch_error)",
+    "last_check_ok": "2026-12-23T19:12:59+0200",
+    "last_check_fail": null,
     "count": 10,
     "top_count": 5,
     "hidden": 2
