@@ -291,7 +291,10 @@ html { scroll-behavior: smooth; }
 .eg-card .k{font-size:13px;line-height:1.5;white-space:normal}
 .eg-row{white-space:normal;flex-wrap:wrap}
 .eg-row .lab{font-size:11.5px}
-.eg-hero .big{font-size:clamp(24px,7.5vw,31px)}
+.eg-hero{display:flex;flex-direction:column}
+.eg-hero .k{min-height:44px;display:flex;flex-direction:column;justify-content:flex-start}
+.eg-hero .k small{white-space:nowrap}
+.eg-hero .big{font-size:clamp(24px,7.5vw,31px);line-height:1.25;margin-top:auto;padding-top:6px}
 .eg-usd{flex-wrap:wrap}
 .eg-note,.eg-src{overflow-wrap:break-word}
 @media (max-width:380px){.eg-wrap{padding:16px 10px 14px}.eg-card{padding:10px 8px}.eg-hero{padding:14px 8px 11px}.eg-box .num{font-size:14px}}
@@ -3236,7 +3239,7 @@ function render(d){
  h+='<div class="eg-usd"><div class="t">💵 الدولار مقابل الجنيه<small>'+(u.source||'')+'</small></div>'
   +'<div class="v"><span><small>شراء</small><b>'+fmt(u.buy)+'</b></span><span><small>بيع</small><b>'+fmt(u.sell)+'</b></span></div></div>';
  h+='<div class="eg-heroes">'
-  +hero('🥇 عيار 21','سعر الجرام — الأكثر تداولًا في مصر',p.gold_21k)
+  +hero('🥇 عيار 21','سعر الجرام — الأكثر تداولًا',p.gold_21k)
   +hero('🪙 الجنيه الذهب','٨ جرام عيار ٢١',p.gold_pound)
   +'</div>';
  h+='<div class="eg-grid">'
