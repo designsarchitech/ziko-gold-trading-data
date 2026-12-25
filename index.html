@@ -1338,7 +1338,7 @@ const T = {
     alertsOn: "التنبيهات مفعّلة",
     alertsOff: "التنبيهات متوقفة",
     alertsEmpty: "لا توجد تنبيهات بعد — أي إشارة جديدة ستظهر هنا.",
-    alertsDenied: "تم رفض إذن إشعارات المتصفح — التنبيهات ستظهر داخل التطبيق فقط.",
+    alertsDenied: "الإشعارات مقفولة من إعدادات الجهاز — افتح إعدادات الموبايل ← التطبيقات ← Ziko Gold Trading ← الإشعارات وفعّلها، وبعدين ارجع دوس فعّل التنبيهات.",
     subscribeTitle: "اشترك",
     subscribeTelegram: "اشترك في قناة التليجرام",
     subscribeFacebook: "تابع صفحة الفيسبوك",
@@ -1502,7 +1502,7 @@ const T = {
     alertsOn: "Alerts enabled",
     alertsOff: "Alerts off",
     alertsEmpty: "No alerts yet — any new signal will appear here.",
-    alertsDenied: "Browser notification permission denied — alerts will appear in-app only.",
+    alertsDenied: "Notifications are off in device settings — open Settings → Apps → Ziko Gold Trading → Notifications, turn them on, then tap Enable alerts again.",
     subscribeTitle: "Subscribe",
     subscribeTelegram: "Join the Telegram channel",
     subscribeFacebook: "Follow the Facebook page",
@@ -3005,7 +3005,7 @@ let alertsEnabled = false;
 try { alertsEnabled = localStorage.getItem("zgt-alerts") === "1"; } catch (e) {}
 alertsToggle.checked = alertsEnabled;
 function syncAlertsUI() {
-  var denied = typeof Notification !== "undefined" && Notification.permission === "denied";
+  var denied = nativePermState === "denied" || (typeof Notification !== "undefined" && Notification.permission === "denied");
   var el = document.getElementById("alertsState");
   if (alertsEnabled && denied) {
     el.textContent = t("alertsDenied");
@@ -3018,12 +3018,12 @@ function syncAlertsUI() {
 function syncTopAlertsUI() {
   var btn = document.getElementById("topAlertBtn");
   if (!btn) return;
-  var denied = typeof Notification !== "undefined" && Notification.permission === "denied";
+  var denied = nativePermState === "denied" || (typeof Notification !== "undefined" && Notification.permission === "denied");
   btn.classList.remove("on", "denied");
-  if (alertsEnabled && denied) {
+  if (denied) {
     btn.classList.add("denied");
-    btn.textContent = "🔕 " + t("alertsDenied");
-    btn.disabled = true;
+    btn.textContent = "🔕 " + t("topAlertsEnable");
+    btn.disabled = false;
   } else if (alertsEnabled) {
     btn.classList.add("on");
     btn.textContent = "✅ " + t("alertsOn");
@@ -3033,24 +3033,61 @@ function syncTopAlertsUI() {
     btn.disabled = false;
   }
 }
-function setAlertsEnabled(on) {
+function nativePush() {
+  try {
+    var cap = window.Capacitor;
+    if (cap && cap.Plugins && cap.Plugins.PushNotifications) return cap.Plugins.PushNotifications;
+  } catch (e) {}
+  return null;
+}
+var nativePermState = null; // "granted" | "denied" | "prompt" inside the APK
+function applyAlertsState(on) {
   alertsEnabled = on;
   alertsToggle.checked = on;
   try { localStorage.setItem("zgt-alerts", on ? "1" : "0"); } catch (e) {}
   syncAlertsUI();
   syncTopAlertsUI();
-  if (on && typeof Notification !== "undefined" && Notification.permission === "default") {
-    Notification.requestPermission().then(function (p) {
-      document.getElementById("alertsDenied").style.display = p === "denied" ? "block" : "none";
-      if (p === "granted") { try { initWebPush(); } catch (e) {} }
-      syncTopAlertsUI();
-      syncAlertsUI();
+}
+function setAlertsEnabled(on) {
+  var deniedEl = document.getElementById("alertsDenied");
+  if (!on) { applyAlertsState(false); deniedEl.style.display = "none"; return; }
+  var Push = nativePush();
+  if (Push) {
+    // Inside the APK the web Notification API does not exist: the button must
+    // ask the native plugin for permission and register the device for real.
+    Push.requestPermissions().then(function (res) {
+      nativePermState = res && res.receive ? res.receive : null;
+      if (nativePermState === "granted") {
+        deniedEl.style.display = "none";
+        applyAlertsState(true);
+        return Push.register();
+      }
+      applyAlertsState(false);
+      deniedEl.style.display = "block";
+    }).catch(function () {
+      applyAlertsState(false);
+      deniedEl.style.display = "block";
     });
+    return;
   }
-  if (on) { try { initWebPush(); } catch (e) {} }
-  if (on && typeof Notification !== "undefined" && Notification.permission === "denied") {
-    document.getElementById("alertsDenied").style.display = "block";
+  if (typeof Notification === "undefined") { applyAlertsState(true); return; }
+  if (Notification.permission === "granted") {
+    deniedEl.style.display = "none";
+    applyAlertsState(true);
+    try { initWebPush(); } catch (e) {}
+    return;
   }
+  if (Notification.permission === "denied") {
+    applyAlertsState(false);
+    deniedEl.style.display = "block";
+    syncTopAlertsUI();
+    return;
+  }
+  Notification.requestPermission().then(function (p) {
+    deniedEl.style.display = p === "denied" ? "block" : "none";
+    applyAlertsState(p === "granted");
+    if (p === "granted") { try { initWebPush(); } catch (e) {} }
+  }).catch(function () { applyAlertsState(false); });
 }
 alertsToggle.addEventListener("change", function () { setAlertsEnabled(alertsToggle.checked); });
 document.getElementById("topAlertBtn").addEventListener("click", function () { setAlertsEnabled(true); });
@@ -3059,6 +3096,20 @@ if (alertsEnabled && typeof Notification !== "undefined" && Notification.permiss
 }
 syncAlertsUI();
 syncTopAlertsUI();
+(function syncNativePermOnLoad() {
+  var Push = nativePush();
+  if (!Push || !Push.checkPermissions) return;
+  Push.checkPermissions().then(function (res) {
+    nativePermState = res && res.receive ? res.receive : null;
+    if (nativePermState === "granted") {
+      applyAlertsState(true);
+      Push.register().catch(function () {});
+    } else {
+      applyAlertsState(false);
+      if (nativePermState === "denied") document.getElementById("alertsDenied").style.display = "block";
+    }
+  }).catch(function () {});
+})();
 
 // Auto-prompt once on first web load: browsers forbid fully automatic push
 // subscription — the user must tap Allow on the system dialog once. The
@@ -3140,14 +3191,9 @@ setTimeout(function () {
     var cap = window.Capacitor;
     if (!cap || !cap.Plugins || !cap.Plugins.PushNotifications) return;
     var Push = cap.Plugins.PushNotifications;
-    try {
-      var perm = Push.requestPermissions();
-      if (perm && perm.then) {
-        perm.then(function (res) {
-          if (res && res.receive === "granted") { Push.register(); }
-        }).catch(function () {});
-      }
-    } catch (e) {}
+    // Permission is requested from the alerts button (setAlertsEnabled) and
+    // reflected on load by syncNativePermOnLoad — not auto-asked here, so a
+    // dismissed first-run dialog can always be retried from the button.
     Push.addListener("registration", function () {});
     Push.addListener("registrationError", function () {});
     Push.addListener("pushNotificationReceived", function (n) {
@@ -3201,7 +3247,7 @@ function initWebPush() {
           try { localStorage.setItem("zgt-fcm-web-token", token); } catch (e) {}
         }).catch(function () { /* create-only rules: token doc may already exist */ });
       } catch (e) {}
-    }).catch(function () {});
+    }).catch(function () { __zgtWebPushTried = false; });
     try {
       messaging.onMessage(function (payload) {
         try {
