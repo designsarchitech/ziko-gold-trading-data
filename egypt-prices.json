@@ -2,29 +2,29 @@
   "currency": "EGP",
   "source": "آي صاغة iSagha — أسعار السوق المصري (مرجع سوق، مش نشرة رسمية من الشعبة)",
   "source_url": "https://market.isagha.com/prices",
-  "fetched_at": "2026-12-31T18:07:22+02:00",
+  "fetched_at": "2026-12-31T18:26:39+02:00",
   "source_updated_at": null,
   "stale": false,
   "prices": {
     "gold_24k": {
-      "sell_to_customer": 6400.0,
-      "buy_from_customer": 6342.75
+      "sell_to_customer": 6394.25,
+      "buy_from_customer": 6337.25
     },
     "gold_21k": {
-      "sell_to_customer": 5600.0,
-      "buy_from_customer": 5550.0
+      "sell_to_customer": 5595.0,
+      "buy_from_customer": 5545.0
     },
     "gold_18k": {
-      "sell_to_customer": 4800.0,
-      "buy_from_customer": 4757.25
+      "sell_to_customer": 4795.75,
+      "buy_from_customer": 4752.75
     },
     "gold_14k": {
-      "sell_to_customer": 3733.25,
-      "buy_from_customer": 3700.0
+      "sell_to_customer": 3730.0,
+      "buy_from_customer": 3696.75
     },
     "gold_pound": {
-      "sell_to_customer": 44800.0,
-      "buy_from_customer": 44400.0
+      "sell_to_customer": 44760.0,
+      "buy_from_customer": 44360.0
     },
     "silver_925": {
       "buy_from_customer": 68.5,
